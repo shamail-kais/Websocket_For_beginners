@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chat Namespace</title>
+  </head>
+  <body>
+    <h2>/chat Namespace</h2>
+    <input id="chatInput" placeholder="Type a message..." />
+    <button onclick="sendChat()">Send</button>
+    <ul id="chatMessages"></ul>
+    <a href="/"><button>Back</button></a>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const chatSocket = io("/chat");
+
+      function sendChat() {
+        const input = document.getElementById("chatInput");
+        if (input.value) {
+          chatSocket.emit("message", input.value);
+          input.value = "";
+        }
+      }
+
+      chatSocket.on("message", (msg) => {
+        const li = document.createElement("li");
+        li.textContent = msg;
+        document.getElementById("chatMessages").appendChild(li);
+      });
+    </script>
+  </body>
+</html>

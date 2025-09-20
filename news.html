@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>News Namespace</title>
+  </head>
+  <body>
+    <h2>/news Namespace</h2>
+    <input id="newsInput" placeholder="Type a message..." />
+    <button onclick="sendNews()">Send</button>
+    <ul id="newsMessages"></ul>
+    <a href="/"><button>Back</button></a>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const newsSocket = io("/news");
+
+      function sendNews() {
+        const input = document.getElementById("newsInput");
+        if (input.value) {
+          newsSocket.emit("message", input.value);
+          input.value = "";
+        }
+      }
+
+      newsSocket.on("message", (msg) => {
+        const li = document.createElement("li");
+        li.textContent = msg;
+        document.getElementById("newsMessages").appendChild(li);
+      });
+    </script>
+  </body>
+</html>
